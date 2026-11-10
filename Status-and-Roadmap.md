@@ -1,6 +1,6 @@
 # Status and Roadmap
 
-_Last updated: 2026-11-10 · reflects `develop` after PR #59._
+_Last updated: 2026-11-10 · reflects `develop` after PR #60._
 
 Live progress: [Milestones](https://github.com/MahmudovMZ/faizapp/milestones) · [Open issues](https://github.com/MahmudovMZ/faizapp/issues)
 
@@ -69,7 +69,6 @@ Milestone: [Photo Reports](https://github.com/MahmudovMZ/faizapp/milestone/4)
 
 | Issue | What |
 |---|---|
-| [#66](https://github.com/MahmudovMZ/faizapp/issues/66) | Decide whether rejected users may re-apply (owner decision) |
 | [#68](https://github.com/MahmudovMZ/faizapp/issues/68) | Keep the registration step across restarts |
 
 ---
@@ -82,6 +81,7 @@ Milestone: [Photo Reports](https://github.com/MahmudovMZ/faizapp/milestone/4)
 - Photos are not stored; only the SHA-256 hash and metadata.
 - The per-photo reply is temporary; the target is replies on anomalies only.
 - The pilot moves to a VPS after the photo-intake work is finished.
+- Rejected users cannot re-apply. Rejection is only for strangers who were not invited; the user circle is narrow, so there is no re-application path ([#66](https://github.com/MahmudovMZ/faizapp/issues/66)).
 
 ## Known limitations
 
