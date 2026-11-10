@@ -54,7 +54,7 @@ FaizApp is in the **photo-intake stage**. Registration, roles, assignments and t
 
 ### In progress — reliable photo intake
 
-- [ ] Albums via `MediaGroupID` ([#61](https://github.com/MahmudovMZ/faizapp/issues/61))
+- [x] Album id stored as `media_group_id` (metadata only, [#61](https://github.com/MahmudovMZ/faizapp/issues/61))
 - [ ] Durable photo queue with retries ([#62](https://github.com/MahmudovMZ/faizapp/issues/62))
 - [ ] Reply only on anomalies ([#63](https://github.com/MahmudovMZ/faizapp/issues/63))
 - [ ] Registration link when the first photo is a duplicate ([#64](https://github.com/MahmudovMZ/faizapp/issues/64))
@@ -288,7 +288,7 @@ The detailed roadmap with issue links is on [[Status and Roadmap]].
 | PostgreSQL, migrations | ✅ Done |
 | Registration, roles, assignments | ✅ Done |
 | Photo intake (hash, duplicates, unregistered senders, counting by role, workers) | ✅ Done |
-| Albums, durable queue, anomaly-only replies | 🟡 In progress |
+| Durable queue, anomaly-only replies | 🟡 In progress |
 | Dispatcher verification, merch accounting, corrections | ⬜ Planned |
 | Plans, reminders, statistics, reports | ⬜ Planned |
 | VPS deployment, backups, monitoring | ⬜ Planned |

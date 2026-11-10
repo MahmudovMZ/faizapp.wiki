@@ -35,6 +35,7 @@ Sales rep's phone ──► Telegram servers ──► bot (long polling)
 | caption | the Telegram message (not interpreted yet) |
 | received at | Telegram message date |
 | SHA-256 | calculated from the downloaded bytes, unique |
+| media_group_id | Telegram album id, `NULL` for a single photo; metadata only, not used for counting |
 
 The photo itself and the Telegram `file_id` are **not** stored.
 
@@ -60,7 +61,6 @@ The photo itself and the Telegram `file_id` are **not** stored.
 
 ## Known gaps
 
-- Albums are not grouped yet (#61).
 - If the first photo of a new sender is a duplicate, no link is sent (#64).
 - Several photos from a new sender at the same moment may produce more than one mention (#64).
 - Photos sent as files, videos and other media are ignored (#65).
