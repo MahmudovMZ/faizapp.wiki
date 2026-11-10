@@ -36,48 +36,38 @@ The primary business unit is **completed and accepted merchandising work**, whil
 
 ## Current Development Status
 
-FaizApp is currently in the **foundation stage**.
+FaizApp is in the **photo-intake stage**. Registration, roles, assignments and the first photo pipeline are implemented and used in manual tests.
 
-### Completed
+### Implemented
 
-- [x] Go project foundation
-- [x] Environment-based configuration
-- [x] Typed configuration
-- [x] Configuration validation
-- [x] Telegram Bot API initialization
-- [x] Long Polling
-- [x] Basic Telegram update handling
-- [x] Minimal `/start` flow
-- [x] PostgreSQL configuration
-- [x] Local pre-push quality checks
-- [x] GitHub Actions CI
-- [x] Architecture documentation foundation
+- [x] Go project foundation, typed and validated configuration
+- [x] Telegram Bot API, long polling
+- [x] PostgreSQL pool, migrations applied at startup
+- [x] Registration with own contact, administrator approval or rejection
+- [x] Roles, work groups, territories, SR-code assignment
+- [x] Photo intake: download, SHA-256, exact-duplicate rejection
+- [x] Photos from unregistered senders + registration link
+- [x] Photo counting only for sales representatives and supervisors
+- [x] Parallel photo workers and configurable photo timeout
+- [x] Local `make check`, pre-push hook, GitHub Actions CI, `govulncheck`
+- [x] Integration tests against a separate test database
 
-### Current Milestone
+### In progress — reliable photo intake
 
-**PostgreSQL Foundation**
-
-The next technical stage includes:
-
-- connection pool;
-- application-owned database lifecycle;
-- connection health check;
-- graceful shutdown;
-- migration foundation.
+- [ ] Albums via `MediaGroupID` ([#61](https://github.com/MahmudovMZ/faizapp/issues/61))
+- [ ] Durable photo queue with retries ([#62](https://github.com/MahmudovMZ/faizapp/issues/62))
+- [ ] Reply only on anomalies ([#63](https://github.com/MahmudovMZ/faizapp/issues/63))
+- [ ] Registration link when the first photo is a duplicate ([#64](https://github.com/MahmudovMZ/faizapp/issues/64))
+- [ ] Photos sent as files and other media ([#65](https://github.com/MahmudovMZ/faizapp/issues/65))
 
 ### Next
 
-After the PostgreSQL foundation:
+1. dispatcher verification ([#14](https://github.com/MahmudovMZ/faizapp/issues/14));
+2. merch accounting and corrections ([#15](https://github.com/MahmudovMZ/faizapp/issues/15), [#16](https://github.com/MahmudovMZ/faizapp/issues/16));
+3. reminders and daily/monthly statistics ([#17](https://github.com/MahmudovMZ/faizapp/issues/17), [#18](https://github.com/MahmudovMZ/faizapp/issues/18));
+4. VPS deployment with backups ([#67](https://github.com/MahmudovMZ/faizapp/issues/67)) and acceptance validation ([#20](https://github.com/MahmudovMZ/faizapp/issues/20)).
 
-1. database schema and migrations;
-2. user registration;
-3. roles and TP assignment;
-4. photo-report processing;
-5. duplicate detection;
-6. merch accounting;
-7. dispatcher verification;
-8. plans and statistics;
-9. scheduled notifications and reporting.
+See [[Status and Roadmap]] for details and [Milestones](https://github.com/MahmudovMZ/faizapp/milestones) for live progress.
 
 ---
 
@@ -92,22 +82,22 @@ FaizApp follows a **modular monolith** architecture.
                 Telegram Bot API
                         │
                         ▼
-                 ┌─────────────┐
-                 │   FaizApp   │
-                 └──────┬──────┘
+                 Long polling ──► photo workers (PHOTO_WORKERS)
                         │
-          ┌─────────────┼─────────────┐
-          │             │             │
-          ▼             ▼             ▼
-      Transport      Services     Scheduler
-          │             │
-          └──────┬──────┘
-                 ▼
-            Repositories
-                 │
-                 ▼
-             PostgreSQL
+                        ▼
+                Telegram transport
+                        │
+                        ▼
+                    Services
+                        │
+                        ▼
+                  Repositories
+                        │
+                        ▼
+                   PostgreSQL
 ```
+
+A scheduler for reminders and reports is planned but not implemented.
 
 The application is intentionally being developed incrementally.
 
@@ -154,47 +144,18 @@ FaizApp automates the technical and accounting workflow around that verification
 
 ## Documentation
 
-The Wiki will grow together with the implementation.
+### In this Wiki
 
-### Architecture
+- [[Status and Roadmap]] — what is done, what is next, known limitations
+- [[Photo Intake]] — how photos are received, stored and counted
+- [[Configuration]] — `.env` reference
+- [[Local Development]] — running the bot, checks and tests
 
-- Architecture Overview
-- Project Structure
-- Data Flow
-- Architecture Decisions
+### In the repository
 
-### Business Logic
-
-- Roles
-- Registration
-- Photo Lifecycle
-- Merch Accounting
-- Verification & Corrections
-
-### Database
-
-- Database Overview
-- Entities
-- Schema
-
-### Development
-
-- Local Development
-- Configuration
-- CI/CD
-- Testing
-
-### Operations
-
-- Plans
-- Statistics
-- Notifications
-- Reporting
-
-### Project
-
-- Roadmap
-- Development Workflow
+- [README](https://github.com/MahmudovMZ/faizapp/blob/develop/README.md)
+- [Architecture overview](https://github.com/MahmudovMZ/faizapp/blob/develop/docs/architecture/overview.md)
+- [Privacy policy](https://github.com/MahmudovMZ/faizapp/blob/develop/docs/privacy-policy.md)
 
 > Pages are added when the corresponding part of the system becomes sufficiently defined. Empty speculative documentation should be avoided.
 
@@ -267,10 +228,11 @@ CI runs through **GitHub Actions**.
 
 | Area | Technology |
 |---|---|
-| Backend | Go |
+| Backend | Go 1.26 |
 | Database | PostgreSQL |
 | Telegram | Telegram Bot API |
-| PostgreSQL Driver | pgx |
+| PostgreSQL Driver | pgx v5 (pool of 10 connections) |
+| Migrations | golang-migrate, applied at startup |
 | Configuration | Environment variables |
 | CI | GitHub Actions |
 | Version Control | Git / GitHub |
@@ -318,41 +280,19 @@ The system assists the dispatcher rather than attempting to prematurely replace 
 
 ## Roadmap
 
-### Foundation
+The detailed roadmap with issue links is on [[Status and Roadmap]].
 
-- [x] Project bootstrap
-- [x] Configuration
-- [x] Telegram runtime
-- [x] CI foundation
-- [ ] PostgreSQL foundation
-- [ ] Database migrations
-
-### Core Workflow
-
-- [ ] Registration
-- [ ] Roles
-- [ ] TP assignment
-- [ ] Photo ingestion
-- [ ] Duplicate detection
-- [ ] Merch accounting
-- [ ] Dispatcher verification
-- [ ] Corrections
-
-### Operations
-
-- [ ] Plans
-- [ ] Daily statistics
-- [ ] Monthly statistics
-- [ ] Notifications
-- [ ] Scheduled reports
-- [ ] Management reporting
-
-### Future Development
-
-- [ ] Advanced analytics
-- [ ] Performance scoring
-- [ ] AI-assisted photo analysis
-- [ ] Additional interfaces where justified
+| Area | State |
+|---|---|
+| Foundation, configuration, CI | ✅ Done |
+| PostgreSQL, migrations | ✅ Done |
+| Registration, roles, assignments | ✅ Done |
+| Photo intake (hash, duplicates, unregistered senders, counting by role, workers) | ✅ Done |
+| Albums, durable queue, anomaly-only replies | 🟡 In progress |
+| Dispatcher verification, merch accounting, corrections | ⬜ Planned |
+| Plans, reminders, statistics, reports | ⬜ Planned |
+| VPS deployment, backups, monitoring | ⬜ Planned |
+| Advanced analytics, AI-assisted photo analysis | ⬜ Future |
 
 ---
 
