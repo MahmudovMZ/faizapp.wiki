@@ -8,9 +8,10 @@ How a photo travels through FaizApp today.
 Sales rep's phone ──► Telegram servers ──► bot (long polling)
                                               │
                                               ▼
-                                   photos channel (buffer 100)
+                          job in the photo_jobs table (status pending)
                                               │
                                   one of PHOTO_WORKERS workers
+                                     takes and locks the job
                                               │
                                               ▼
                      download largest size (within PHOTO_TIMEOUT)
@@ -20,11 +21,33 @@ Sales rep's phone ──► Telegram servers ──► bot (long polling)
                                               │
                                               ▼
                                    save to PostgreSQL
+                                              │
+                                              ▼
+                          job done, or retry later on error
 ```
 
 - The upload from the phone depends on the sender's internet. The bot only starts when Telegram already has the full photo.
 - The download depends on the internet of the machine running the bot. On a slow connection it can take tens of seconds, which is why `PHOTO_TIMEOUT` exists.
 - Text, commands and buttons are not queued behind photos; the main loop handles them immediately.
+- The main loop only stores the job; it never waits for the download.
+
+## Durable queue
+
+Every photo first becomes a row in `photo_jobs`, so it is not lost when the bot stops.
+
+| Status | Meaning |
+|---|---|
+| `pending` | waiting for a worker (new, or waiting for a retry) |
+| `processing` | a worker has taken it and locked it |
+| `done` | saved, or rejected as a duplicate |
+| `dead` | failed 5 times; the last error is in `last_error` |
+
+- **Lock.** A worker locks the job for `PHOTO_TIMEOUT × 2` (`locked_until`). Two workers never take the same job.
+- **Bot stopped mid-job.** The job stays `processing`. When the lock expires, a worker takes it again after the restart.
+- **Error** (for example the download failed). The job goes back to `pending` and can be taken again after 15 seconds (`next_attempt_at`). The error text is kept in `last_error`.
+- **Same message twice.** Telegram can resend updates after a restart. There is one job per chat and message, so the repeat is ignored.
+- **Empty queue.** A worker waits 3 seconds and checks again.
+- Finished jobs stay in the table; cleanup is not implemented yet.
 
 ## What is stored
 
@@ -37,18 +60,19 @@ Sales rep's phone ──► Telegram servers ──► bot (long polling)
 | SHA-256 | calculated from the downloaded bytes, unique |
 | media_group_id | Telegram album id, `NULL` for a single photo; metadata only, not used for counting |
 
-The photo itself and the Telegram `file_id` are **not** stored.
+The photo itself is **not** stored. The Telegram `file_id` is kept only in the queue job (`photo_jobs`), not in `photos`.
 
 ## Who is counted
 
 | Sender | Photo stored | Counted | Reply |
 |---|---|---|---|
-| Sales Representative | ✅ | ✅ | `Received photos: N` (temporary) |
-| Supervisor | ✅ | ✅ | `Received photos: N` (temporary) |
+| Sales Representative | ✅ | ✅ | none (log only) |
+| Supervisor | ✅ | ✅ | none (log only) |
 | Other roles | ✅ | ❌ | none |
 | Pending user without role | ✅ | ❌ (counted after a role is assigned) | none |
 | Unknown sender (first photo) | ✅ | ❌ | mention + registration link |
 | Any sender, duplicate photo | ❌ | ❌ | «Это фото уже было отправлено ранее…» |
+| Job could not be stored | ❌ | ❌ | «Не удалось обработать фотографию…» |
 
 ## Unregistered senders
 

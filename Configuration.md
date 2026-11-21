@@ -40,7 +40,10 @@ Any invalid value stops the bot at startup with an error that names the variable
 |---|---|
 | Timeout for text, commands and buttons | 5 seconds |
 | PostgreSQL pool size | 10 connections |
-| Photo channel buffer | 100 photos |
+| Queue job lock | `PHOTO_TIMEOUT × 2` |
+| Photo attempts before `dead` | 5 |
+| Pause before a retry | 15 seconds |
+| Worker pause on an empty queue | 3 seconds |
 | Long-polling timeout | 30 seconds |
 
 ## Common mistakes

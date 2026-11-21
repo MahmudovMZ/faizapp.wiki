@@ -1,6 +1,6 @@
 # Status and Roadmap
 
-_Last updated: 2026-11-10 · reflects `develop` after PR #69._
+_Last updated: 2026-11-21 · reflects `develop` after PR #72._
 
 Live progress: [Milestones](https://github.com/MahmudovMZ/faizapp/milestones) · [Open issues](https://github.com/MahmudovMZ/faizapp/issues)
 
@@ -21,6 +21,8 @@ Live progress: [Milestones](https://github.com/MahmudovMZ/faizapp/milestones) ·
 | Configurable photo timeout (`PHOTO_TIMEOUT`) | #58 |
 | Parallel photo workers (`PHOTO_WORKERS`), DB pool of 10 | #59 |
 | Telegram album id stored as `media_group_id` | #69 |
+| Saved photos logged instead of a reply in the chat | #71 |
+| Durable photo queue in PostgreSQL with locks, retries and dead jobs | #72 |
 
 Closed milestones: **Foundation and Configuration**, **Dispatcher Assignment**.
 
@@ -32,7 +34,6 @@ Milestone: [Photo Reports](https://github.com/MahmudovMZ/faizapp/milestone/4)
 
 | Issue | What |
 |---|---|
-| [#62](https://github.com/MahmudovMZ/faizapp/issues/62) | Durable photo queue in PostgreSQL with leases and retries |
 | [#63](https://github.com/MahmudovMZ/faizapp/issues/63) | Reply only on anomalies, stay silent on normal photos |
 | [#64](https://github.com/MahmudovMZ/faizapp/issues/64) | Registration link when a new sender's first photo is a duplicate |
 | [#65](https://github.com/MahmudovMZ/faizapp/issues/65) | Photos sent as files and other media |
@@ -79,7 +80,8 @@ Milestone: [Photo Reports](https://github.com/MahmudovMZ/faizapp/milestone/4)
 - Photos sent before a role was assigned are counted once the role is set.
 - Unregistered senders are stored as `pending` users in `users` (no separate table).
 - Photos are not stored; only the SHA-256 hash and metadata.
-- The per-photo reply is temporary; the target is replies on anomalies only.
+- Normal photos get no reply in the chat; the bot replies only on a duplicate, a new sender or an error.
+- Photo processing goes through a queue in PostgreSQL, not Redis or Kafka: 5 attempts, 15 seconds between them, lock = `PHOTO_TIMEOUT × 2`.
 - The pilot moves to a VPS after the photo-intake work is finished.
 - Merch = number of counted photos ÷ coefficient. Albums are not used for counting: on a weak connection some album photos may never upload ([#61](https://github.com/MahmudovMZ/faizapp/issues/61), [#15](https://github.com/MahmudovMZ/faizapp/issues/15)).
 - Rejected users cannot re-apply. Rejection is only for strangers who were not invited; the user circle is narrow, so there is no re-application path ([#66](https://github.com/MahmudovMZ/faizapp/issues/66)).
@@ -87,6 +89,6 @@ Milestone: [Photo Reports](https://github.com/MahmudovMZ/faizapp/milestone/4)
 ## Known limitations
 
 - Registration state is in memory and lost on restart (#68).
-- Photos waiting in the worker channel are lost if the process stops (#62).
+- Finished queue jobs are not cleaned up yet.
 - Telegram strips EXIF from compressed photos, so the shooting date is unavailable (#65).
 - SHA-256 detects only identical bytes, not cropped or re-encoded copies.

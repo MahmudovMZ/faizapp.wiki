@@ -19,9 +19,9 @@ On start the bot:
 1. loads and validates `.env` ([[Configuration]]);
 2. applies pending migrations from `migrations/`;
 3. opens a PostgreSQL pool and pings it;
-4. starts long polling and `PHOTO_WORKERS` photo workers (`[WORKER N] started` in the log).
+4. starts long polling and `PHOTO_WORKERS` photo workers (`[HANDLER] starting worker N` in the log).
 
-Telegram keeps undelivered updates for about 24 hours, so a freshly started bot may immediately process photos that were sent while it was off.
+Telegram keeps undelivered updates for about 24 hours, so a freshly started bot may immediately process photos that were sent while it was off. Jobs left unfinished in `photo_jobs` are picked up again as well.
 
 ## Checks
 
