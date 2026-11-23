@@ -1,6 +1,6 @@
 # Status and Roadmap
 
-_Last updated: 2026-11-21 · reflects `develop` after PR #72._
+_Last updated: 2026-11-23 · reflects `develop` after PR #77._
 
 Live progress: [Milestones](https://github.com/MahmudovMZ/faizapp/milestones) · [Open issues](https://github.com/MahmudovMZ/faizapp/issues)
 
@@ -23,6 +23,9 @@ Live progress: [Milestones](https://github.com/MahmudovMZ/faizapp/milestones) ·
 | Telegram album id stored as `media_group_id` | #69 |
 | Saved photos logged instead of a reply in the chat | #71 |
 | Durable photo queue in PostgreSQL with locks, retries and dead jobs | #72 |
+| A retried photo of the same message is saved, not reported as a duplicate | #75 |
+| Old in-handler photo path removed | #76 |
+| Registration link sent exactly once, also after a duplicate first photo (migration 22) | #77 |
 
 Closed milestones: **Foundation and Configuration**, **Dispatcher Assignment**.
 
@@ -34,8 +37,6 @@ Milestone: [Photo Reports](https://github.com/MahmudovMZ/faizapp/milestone/4)
 
 | Issue | What |
 |---|---|
-| [#63](https://github.com/MahmudovMZ/faizapp/issues/63) | Reply only on anomalies, stay silent on normal photos |
-| [#64](https://github.com/MahmudovMZ/faizapp/issues/64) | Registration link when a new sender's first photo is a duplicate |
 | [#65](https://github.com/MahmudovMZ/faizapp/issues/65) | Photos sent as files and other media |
 
 ## Stage 7 — Dispatcher review
@@ -90,5 +91,6 @@ Milestone: [Photo Reports](https://github.com/MahmudovMZ/faizapp/milestone/4)
 
 - Registration state is in memory and lost on restart (#68).
 - Finished queue jobs are not cleaned up yet.
+- Bot replies in `processPhotoJob` are not covered by tests; that needs a fake Telegram sender.
 - Telegram strips EXIF from compressed photos, so the shooting date is unavailable (#65).
 - SHA-256 detects only identical bytes, not cropped or re-encoded copies.

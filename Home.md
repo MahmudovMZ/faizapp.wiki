@@ -56,8 +56,8 @@ FaizApp is in the **photo-intake stage**. Registration, roles, assignments and t
 
 - [x] Album id stored as `media_group_id` (metadata only, [#61](https://github.com/MahmudovMZ/faizapp/issues/61))
 - [x] Durable photo queue with retries ([#62](https://github.com/MahmudovMZ/faizapp/issues/62))
-- [ ] Reply only on anomalies ([#63](https://github.com/MahmudovMZ/faizapp/issues/63))
-- [ ] Registration link when the first photo is a duplicate ([#64](https://github.com/MahmudovMZ/faizapp/issues/64))
+- [x] Reply only on anomalies ([#63](https://github.com/MahmudovMZ/faizapp/issues/63))
+- [x] Registration link sent exactly once, also when the first photo is a duplicate ([#64](https://github.com/MahmudovMZ/faizapp/issues/64))
 - [ ] Photos sent as files and other media ([#65](https://github.com/MahmudovMZ/faizapp/issues/65))
 
 ### Next
@@ -289,7 +289,8 @@ The detailed roadmap with issue links is on [[Status and Roadmap]].
 | Registration, roles, assignments | ✅ Done |
 | Photo intake (hash, duplicates, unregistered senders, counting by role, workers) | ✅ Done |
 | Durable photo queue with retries | ✅ Done |
-| Anomaly-only replies, files and other media | 🟡 In progress |
+| Anomaly-only replies, registration link once | ✅ Done |
+| Photos sent as files and other media | 🟡 Planned |
 | Dispatcher verification, merch accounting, corrections | ⬜ Planned |
 | Plans, reminders, statistics, reports | ⬜ Planned |
 | VPS deployment, backups, monitoring | ⬜ Planned |

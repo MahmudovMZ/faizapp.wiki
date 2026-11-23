@@ -72,6 +72,7 @@ The photo itself is **not** stored. The Telegram `file_id` is kept only in the q
 | Pending user without role | ✅ | ❌ (counted after a role is assigned) | none |
 | Unknown sender (first photo) | ✅ | ❌ | mention + registration link |
 | Any sender, duplicate photo | ❌ | ❌ | «Это фото уже было отправлено ранее…» |
+| Unknown sender, first photo is a duplicate | ❌ | ❌ | «Это фото уже было отправлено ранее…» + registration link |
 | Job could not be stored | ❌ | ❌ | «Не удалось обработать фотографию…» |
 
 ## Unregistered senders
@@ -79,12 +80,12 @@ The photo itself is **not** stored. The Telegram `file_id` is kept only in the q
 1. A photo arrives from a Telegram ID that is not in the database.
 2. The sender is created as a `pending` user with the name from Telegram.
 3. The photo is saved.
-4. The bot replies to the photo with a mention and a link `t.me/<bot>?start=registration`.
+4. The bot replies to the photo with a mention and a link `t.me/<bot>?start=registration`. This also happens when the photo is a duplicate.
 5. Opening the link starts registration right away (full name → own contact).
 6. The entered name and phone overwrite the pending record; the administrator gets the usual approval request.
 
+The link is sent **exactly once** per person. `users.registration_link_sent_at` (migration 22) is set by one `UPDATE` that matches only a pending user without a phone whose mark is still empty. Only the worker whose `UPDATE` changed the row sends the link, so a retry or several photos processed at the same time do not produce a second mention. If Telegram fails to deliver that one message, the link is not sent again.
+
 ## Known gaps
 
-- If the first photo of a new sender is a duplicate, no link is sent (#64).
-- Several photos from a new sender at the same moment may produce more than one mention (#64).
 - Photos sent as files, videos and other media are ignored (#65).
