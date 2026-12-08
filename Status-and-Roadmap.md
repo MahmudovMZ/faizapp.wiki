@@ -1,6 +1,6 @@
 # Status and Roadmap
 
-_Last updated: 2026-11-23 · reflects `develop` after PR #77._
+_Last updated: 2026-12-08 · reflects `develop` after PR #83._
 
 Live progress: [Milestones](https://github.com/MahmudovMZ/faizapp/milestones) · [Open issues](https://github.com/MahmudovMZ/faizapp/issues)
 
@@ -26,6 +26,11 @@ Live progress: [Milestones](https://github.com/MahmudovMZ/faizapp/milestones) ·
 | A retried photo of the same message is saved, not reported as a duplicate | #75 |
 | Old in-handler photo path removed | #76 |
 | Registration link sent exactly once, also after a duplicate first photo (migration 22) | #77 |
+| Merch calculation with half-up rounding; «Микс СМ» = 2 photos per merch (migration 23) | #79 |
+| Report order of SR codes (migration 24), daily report data with merch | #80 |
+| Roles «Диспетчер - Мерчендайзинг» and «Диспетчер - Аналитика»; late time per territory (migration 25) | #81 |
+| Report sections: not sent, late, totals, month-to-date merch | #82 |
+| Reports sent on a schedule (12:30, 16:00), missed reports, admin fallback (migration 26) | #83 |
 
 Closed milestones: **Foundation and Configuration**, **Dispatcher Assignment**.
 
@@ -49,7 +54,6 @@ Milestone: [Photo Reports](https://github.com/MahmudovMZ/faizapp/milestone/4)
 
 | Issue | What |
 |---|---|
-| [#15](https://github.com/MahmudovMZ/faizapp/issues/15) | Merch accounting: photo count ÷ coefficient |
 | [#16](https://github.com/MahmudovMZ/faizapp/issues/16) | Rejection and «Исправлено» correction notifications |
 
 ## Stage 9 — Scheduled operations
@@ -57,7 +61,7 @@ Milestone: [Photo Reports](https://github.com/MahmudovMZ/faizapp/milestone/4)
 | Issue | What |
 |---|---|
 | [#17](https://github.com/MahmudovMZ/faizapp/issues/17) | Reminders and daily checks |
-| [#18](https://github.com/MahmudovMZ/faizapp/issues/18) | Daily and monthly statistics |
+| [#18](https://github.com/MahmudovMZ/faizapp/issues/18) | Daily reports and month-to-date merch are done (see [[Reports]]); weekly/monthly reports on request remain |
 
 ## Stage 10 — Release readiness
 
@@ -91,6 +95,8 @@ Milestone: [Photo Reports](https://github.com/MahmudovMZ/faizapp/milestone/4)
 
 - Registration state is in memory and lost on restart (#68).
 - Finished queue jobs are not cleaned up yet.
+- Reports skip Sundays but not holidays.
+- Only missed reports of the day before are sent; older days are not.
 - Bot replies in `processPhotoJob` are not covered by tests; that needs a fake Telegram sender.
 - Telegram strips EXIF from compressed photos, so the shooting date is unavailable (#65).
 - SHA-256 detects only identical bytes, not cropped or re-encoded copies.

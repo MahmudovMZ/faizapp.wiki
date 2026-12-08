@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Status and Roadmap]]
 - [[Photo Intake]]
+- [[Reports]]
 - [[Configuration]]
 - [[Local Development]]
 

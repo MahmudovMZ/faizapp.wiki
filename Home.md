@@ -60,12 +60,16 @@ FaizApp is in the **photo-intake stage**. Registration, roles, assignments and t
 - [x] Registration link sent exactly once, also when the first photo is a duplicate ([#64](https://github.com/MahmudovMZ/faizapp/issues/64))
 - [ ] Photos sent as files and other media ([#65](https://github.com/MahmudovMZ/faizapp/issues/65))
 
+### Done — reports
+
+- [x] Merch = photos ÷ photos per merch of the brand, half-up rounding ([#15](https://github.com/MahmudovMZ/faizapp/issues/15))
+- [x] Reports at 12:30 and 16:00 and month-to-date merch, sent by the bot itself ([#18](https://github.com/MahmudovMZ/faizapp/issues/18), see [[Reports]])
+
 ### Next
 
-1. dispatcher verification ([#14](https://github.com/MahmudovMZ/faizapp/issues/14));
-2. merch accounting and corrections ([#15](https://github.com/MahmudovMZ/faizapp/issues/15), [#16](https://github.com/MahmudovMZ/faizapp/issues/16));
-3. reminders and daily/monthly statistics ([#17](https://github.com/MahmudovMZ/faizapp/issues/17), [#18](https://github.com/MahmudovMZ/faizapp/issues/18));
-4. VPS deployment with backups ([#67](https://github.com/MahmudovMZ/faizapp/issues/67)) and acceptance validation ([#20](https://github.com/MahmudovMZ/faizapp/issues/20)).
+1. VPS deployment with backups ([#67](https://github.com/MahmudovMZ/faizapp/issues/67)) and acceptance validation ([#20](https://github.com/MahmudovMZ/faizapp/issues/20));
+2. dispatcher verification ([#14](https://github.com/MahmudovMZ/faizapp/issues/14)) and corrections ([#16](https://github.com/MahmudovMZ/faizapp/issues/16));
+3. reminders ([#17](https://github.com/MahmudovMZ/faizapp/issues/17)) and weekly/monthly reports on request ([#18](https://github.com/MahmudovMZ/faizapp/issues/18)).
 
 See [[Status and Roadmap]] for details and [Milestones](https://github.com/MahmudovMZ/faizapp/milestones) for live progress.
 
@@ -97,7 +101,7 @@ FaizApp follows a **modular monolith** architecture.
                    PostgreSQL
 ```
 
-A scheduler for reminders and reports is planned but not implemented.
+A report scheduler runs next to the bot: it sends the 12:30 and 16:00 reports and the month-to-date merch to dispatchers (see [[Reports]]). Reminders are planned.
 
 The application is intentionally being developed incrementally.
 
@@ -291,8 +295,9 @@ The detailed roadmap with issue links is on [[Status and Roadmap]].
 | Durable photo queue with retries | ✅ Done |
 | Anomaly-only replies, registration link once | ✅ Done |
 | Photos sent as files and other media | 🟡 Planned |
-| Dispatcher verification, merch accounting, corrections | ⬜ Planned |
-| Plans, reminders, statistics, reports | ⬜ Planned |
+| Merch accounting, daily reports, month-to-date merch | ✅ Done |
+| Dispatcher verification, corrections | ⬜ Planned |
+| Plans, reminders, weekly/monthly reports on request | ⬜ Planned |
 | VPS deployment, backups, monitoring | ⬜ Planned |
 | Advanced analytics, AI-assisted photo analysis | ⬜ Future |
 
